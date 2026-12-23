@@ -53,4 +53,11 @@ describe("Market News flow: ingest", () => {
     expect(env.DB.raw.prepare("SELECT COUNT(*) AS n FROM news_items").get()).toEqual({ n: 0 });
     expect(env.DB.raw.prepare("SELECT COUNT(*) AS n FROM news_item_tickers").get()).toEqual({ n: 0 });
   });
+
+  it("prunes without scanning news_item_tickers once per deleted headline", () => {
+    const plan = envWith().DB.raw.prepare("EXPLAIN QUERY PLAN DELETE FROM news_items WHERE published_at < ?").all("2026-01-01");
+    const steps = plan.map((r: any) => r.detail);
+    expect(steps.some((d: string) => d.includes("news_item_tickers"))).toBe(true);
+    expect(steps.filter((d: string) => d.startsWith("SCAN"))).toEqual([]);
+  });
 });
