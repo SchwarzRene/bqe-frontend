@@ -4,7 +4,6 @@
 
 import { handleAdminAudit, handleAdminMessages, handleAdminUsers } from "./admin";
 import { handleAuth } from "./auth";
-import { handleContact } from "./contact";
 import { handleDiary } from "./diary";
 import type { Env } from "./env";
 import { allowed, cached, json, visitor } from "./http";
@@ -39,11 +38,6 @@ export default {
 
       let m = path.match(/^\/api\/quotes\/([^/]+)$/);
       if (m && method === "GET") return quote(decodeURIComponent(m[1]).toUpperCase(), request, ctx);
-
-      if (path === "/api/contact") {
-        if (method !== "POST") return json({ error: "method not allowed" }, 405, { Allow: "POST" });
-        return handleContact(request, env);
-      }
 
       m = path.match(/^\/api\/auth\/([a-z]+)$/);
       if (m) return handleAuth(request, env, m[1]);

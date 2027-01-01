@@ -303,11 +303,6 @@ describe("SEC-10: request bodies", () => {
     expect(await readText(endless, 5000)).toBeNull();
     expect(await readText(new Request("https://site/x", { method: "POST", body: "hi" }), 10)).toBe("hi");
   });
-
-  it("answers an oversized contact message with 413", async () => {
-    const res = await call(envWith(), "POST", "/api/contact", { message: "x".repeat(20_000) });
-    expect(res.status).toBe(413);
-  });
 });
 
 describe("SEC-11: chat history", () => {

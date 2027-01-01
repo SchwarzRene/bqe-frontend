@@ -218,9 +218,10 @@ per refresh run, and a request is one small read.
 
 ## Contact form messages
 
-Submissions land in the `contact_messages` table. The admin terminal reads
+The contact form is gone (see `archive/university-project`), so nothing new arrives. Older
+submissions are in the `contact_messages` table until the daily clean-up deletes them. The admin terminal reads
 them: `messages`, `read 42`, and `answered 42` once you have replied, which
-starts the 30-day deletion the privacy policy promises (section 7.1). A
+starts the 30-day deletion the privacy policy promises (section 5). A
 message nobody marks answered is deleted 180 days after it arrived. From a
 terminal instead:
 
@@ -230,7 +231,7 @@ npx wrangler d1 execute bqe --remote --command \
 ```
 
 Mark one answered once you have replied — that starts the 30-day deletion the
-privacy policy promises (section 7.1):
+privacy policy promises (section 5):
 
 ```bash
 npx wrangler d1 execute bqe --remote --command \
@@ -238,8 +239,7 @@ npx wrangler d1 execute bqe --remote --command \
 ```
 
 The D1 console in the dashboard runs the same SQL. No IP address is stored,
-only a keyed hash that changes daily (see `IP_HASH_SECRET`), used for the rate
-limit (5 messages per hour) and cleared after a day.
+only a keyed hash that changes daily (see `IP_HASH_SECRET`), cleared after a day.
 
 ## Security settings
 

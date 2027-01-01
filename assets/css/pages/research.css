@@ -21,8 +21,7 @@
    ───────────────────────────────────────────────────────────────── */
 
 section.intro,
-section.projects,
-section.research-cta {
+section.projects {
   border-bottom: none;
   background-color: transparent;
 }
@@ -505,50 +504,6 @@ section.projects {
 .projects-empty p {
   margin: 0;
   color: var(--color-gray-300);
-}
-
-/* ─────────────────────────────────────────────────────────────────
-   CALL TO ACTION
-   ───────────────────────────────────────────────────────────────── */
-
-section.research-cta {
-  padding: var(--space-16) 0;
-  background-color: var(--color-black-soft);
-  border-top: 1px solid var(--color-gray-700);
-}
-
-@media (max-width: 768px) {
-  section.research-cta {
-    padding: var(--space-10) 0;
-  }
-}
-
-.research-cta-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-6) var(--space-10);
-}
-
-.research-cta h2 {
-  margin: 0 0 var(--space-2);
-  font-size: var(--text-2xl);
-  font-weight: 600;
-  color: var(--color-white);
-}
-
-.research-cta p {
-  max-width: 56ch;
-  margin: 0;
-  line-height: 1.6;
-  color: var(--color-gray-300);
-}
-
-.research-cta .cta-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
 }
 
 /* ─────────────────────────────────────────────────────────────────

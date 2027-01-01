@@ -24,12 +24,10 @@ import sys
 REFERENCE = re.compile(r'(?:href|src|poster|data-src)\s*=\s*["\']([^"\'#?]+)', re.IGNORECASE)
 EXTERNAL = re.compile(r"^(https?:|mailto:|tel:|data:|javascript:|//)", re.IGNORECASE)
 
-# Referenced but deliberately absent. Both predate the repository split: the
-# figure has an onerror that hides it, and the audio player is a placeholder
-# on the credits page. Remove an entry here once the file is added.
+# Referenced but deliberately absent: the figure has an onerror that
+# hides it. Remove an entry here once the file is added.
 KNOWN_MISSING = {
     "research/bqe-decomp/index.html:../../plots/ohlc_overlay.png",
-    "pages/credits.html:/assets/audio/ui-sound.mp3",
 }
 
 

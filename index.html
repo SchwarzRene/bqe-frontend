@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Black Quant Empire - Viennese quantitative trading firm based on mathematics."
+      content="Black Quant Empire - personal software projects by Rene Schwarz: market data, machine learning and interactive tools."
     />
     <title>Home - Black Quant Empire</title>
 
-    <link rel="stylesheet" href="/assets/css/shared.css?v=8" />
+    <link rel="stylesheet" href="/assets/css/shared.css?v=9" />
     <link rel="stylesheet" href="/assets/css/pages/home.css?v=23" />
     <link rel="preload" href="/components/header.html" as="fetch" crossorigin="anonymous" />
     <link rel="preload" href="/components/footer.html" as="fetch" crossorigin="anonymous" />
@@ -34,9 +34,9 @@
         <div class="hero-grain" aria-hidden="true"></div>
 
         <div class="container text-center hero-content">
-          <p class="hero-eyebrow">QUANTITATIVE TRADING</p>
+          <p class="hero-eyebrow">PROJECTS BY RENE SCHWARZ</p>
           <h1>Black Quant Empire</h1>
-          <p class="hero-sub">Every tick is new information — every tick is a decision.</p>
+          <p class="hero-sub">Market data, machine learning and interactive tools.</p>
         </div>
       </section>
 
@@ -52,13 +52,13 @@
 
         <div class="container formula-content">
           <div class="formula-copy formula-copy-lead">
-            <p class="formula-lead">Algorithms — no human emotion, just pure statistics.</p>
-            <p class="formula-sub">No human intervention, just algorithms trading.</p>
+            <p class="formula-lead">Code — from Rust engines to browser apps.</p>
+            <p class="formula-sub">Every tool here can be opened and tried.</p>
           </div>
 
           <div class="formula-copy formula-copy-alt">
             <p class="formula-lead">Math — the foundation of everything.</p>
-            <p class="formula-sub">Every decision at BQE is backed by it.</p>
+            <p class="formula-sub">Statistics and models run through most of these projects.</p>
           </div>
         </div>
       </section>
@@ -67,73 +67,58 @@
            cards below it. -->
       <div class="band-divider" aria-hidden="true"></div>
 
-      <!-- Why Choose Us -->
+      <!-- Selected projects; the full list is research/index.html -->
       <section style="background-color: var(--color-black-muted);">
         <div class="container">
-          <h2>How we work</h2>
+          <h2>Selected projects</h2>
           <div class="features-grid">
             <div class="feature">
-              <picture class="feature-media">
-                <source srcset="/assets/images/why-quant-approach.webp" type="image/webp" />
+              <div class="feature-media">
                 <img
-                  src="/assets/images/why-quant-approach.jpg"
-                  alt="A dense mesh of nodes that together form a distribution curve"
+                  src="/assets/images/research/backtestlab.svg"
+                  alt=""
                   width="800"
                   height="800"
                   loading="lazy"
                   decoding="async"
                 />
-              </picture>
-              <h3>Quantitative Models</h3>
-              <p>Statistical models for gold and NASDAQ futures, developed and tested against historical data before they move capital.</p>
+              </div>
+              <h3><a href="/research/backtest-lab/">Backtest Lab</a></h3>
+              <p>A MetaTrader 5 backtesting workbench: a Rust engine, web app and optimiser compiled to WebAssembly, running entirely in your browser.</p>
             </div>
 
             <div class="feature">
-              <picture class="feature-media">
-                <source srcset="/assets/images/why-risk-management.webp" type="image/webp" />
+              <div class="feature-media">
                 <img
-                  src="/assets/images/why-risk-management.jpg"
-                  alt="A golden sphere coming to rest at the centre of concentric rings"
+                  src="/assets/images/research/markettape.svg"
+                  alt=""
                   width="800"
                   height="800"
                   loading="lazy"
                   decoding="async"
                 />
-              </picture>
-              <h3>Risk Management</h3>
-              <p>Position size, loss limits and total exposure are defined in advance and are continuously checked against those limits during trading hours.</p>
+              </div>
+              <h3><a href="/research/markettape/">Market News</a></h3>
+              <p>A daily market briefing with AI-ranked headlines, an event calendar and a chat.</p>
             </div>
 
             <div class="feature">
-              <picture class="feature-media">
-                <source srcset="/assets/images/why-transparency.webp" type="image/webp" />
+              <div class="feature-media">
                 <img
-                  src="/assets/images/why-transparency.jpg"
-                  alt="Transparent glass frames staggered into one another with illuminated edges"
+                  src="/assets/images/research/decomp.svg"
+                  alt=""
                   width="800"
                   height="800"
                   loading="lazy"
                   decoding="async"
                 />
-              </picture>
-              <h3>Systematic Execution</h3>
-              <p>Signal generation, order execution and logging run through the same infrastructure, so that every decision remains traceable after the fact.</p>
+              </div>
+              <h3><a href="/research/bqe-decomp/">BQE-DeComp</a></h3>
+              <p>A binary codec for 1-minute OHLCV data that loads 4 million rows into NumPy arrays in ~9 ms.</p>
             </div>
           </div>
-        </div>
-      </section>
-
-      <!-- Call to Action -->
-      <section>
-        <div class="container text-center">
-          <h2>Interested in joining us?</h2>
-          <p>
-            We are always open to talented people who share our passion for quantitative
-            finance and algorithmic trading.
-          </p>
           <div class="cta-buttons">
-            <a href="/pages/careers.html" class="btn btn-primary">View open positions</a>
-            <a href="/pages/contact.html" class="btn">Contact us</a>
+            <a href="/research/" class="btn btn-primary">See all projects</a>
           </div>
         </div>
       </section>
@@ -147,18 +132,5 @@
     <script src="/assets/js/navigation.js"></script>
     <script src="/assets/js/hero-network.js?v=5"></script>
     <script src="/assets/js/formula-network.js?v=6"></script>
-
-    <div id="cookie-banner" class="cookie-banner" style="display: none;">
-      <div class="container">
-        <p>
-          We use cookies to improve your experience on our website. 
-          If you click "Accept", you consent to the use of cookies.
-        </p>
-        <div class="cookie-buttons">
-          <button id="accept-cookies" class="btn btn-primary">Accept</button>
-          <a href="/pages/privacy.html" class="btn">Learn more</a>
-        </div>
-      </div>
-    </div>
   </body>
 </html>
