@@ -10,9 +10,7 @@
 import type { Env } from "./env";
 import { isoNow, json, readText, visitor } from "./http";
 
-const SUBJECTS = new Set([
-  "subscription", "general", "careers", "partnership", "media", "feedback", "accessibility",
-]);
+const SUBJECTS = new Set(["general", "project", "feedback", "accessibility"]);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PER_HOUR = 5; // submissions per visitor per hour
 const MAX_BODY = 16_384;

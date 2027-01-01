@@ -15,17 +15,15 @@
   # compile its WebAssembly engine (it does NOT allow eval() or new Function()); no inline scripts or handlers. Styles
   # may be inline (style="" attributes throughout). History Map reads
   # Wikipedia summaries. Change this together with test/account/security.test.ts.
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://en.wikipedia.org https://de.wikipedia.org; media-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://en.wikipedia.org https://de.wikipedia.org; media-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 
 # Fingerprinted these are not, so a long cache would strand visitors on an
 # old build. An hour at the edge with revalidation is the safe middle.
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
 
-# Images, video and fonts change only when their name changes in the markup.
+# Images and fonts change only when their name changes in the markup.
 /assets/images/*
-  Cache-Control: public, max-age=604800
-/assets/video.mp4
   Cache-Control: public, max-age=604800
 
 # The price snapshots are rewritten by the scheduled jobs on weekday

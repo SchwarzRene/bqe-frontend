@@ -8,9 +8,8 @@ Every page under `pages/` follows the same skeleton. The header and footer are *
 HTML — `components.js` fetches them and replaces the placeholder divs, so a navigation
 change is made once in `components/header.html` and applies everywhere.
 
-The header carries three links — Startseite, Research, Kontakt. Über uns, Karriere and
-Handelsstrategie are all reachable from the footer, which is where the pages a visitor
-looks up rather than navigates to belong. Below 768px those three links become the
+The header carries three links — Home, Projects, Contact. The legal notice and privacy
+policy are in the footer. Below 768px those three links become the
 burger menu, and `initNavWave()` in `navigation.js` threads a slim signal trace down
 its left gutter: the path is built from the links' **measured** positions, never from
 guessed coordinates, so it keeps fitting whatever the menu holds, and the node on the
@@ -53,7 +52,6 @@ current page is gold rather than blue.
     <div id="footer-placeholder"></div>
     <script src="/assets/js/components.js"></script>
     <script src="/assets/js/navigation.js"></script>
-    <!-- cookie banner markup -->
   </body>
 </html>
 ```
@@ -68,7 +66,7 @@ current page is gold rather than blue.
 | Styling | Colours, spacing, type sizes come from the `:root` tokens in `shared.css`. Use `var(--space-4)`, not `16px`. |
 | Overlays | A translucent overlay or glow uses the channel triplets — `rgba(var(--rgb-gold), 0.2)`, `--rgb-navy`, `--rgb-black` — so it follows the palette instead of pinning the colour it was written against. `rgba(0,0,0,…)` shadows are fine as they are. |
 | Page CSS | One file per page in `assets/css/pages/`, loaded *after* `shared.css`; page-specific rules live there, not in a `<style>` block. |
-| Accessibility | Skip link, `aria-label` on every `<nav>`, alt text on every image, visible focus. The site publishes an accessibility statement — keep it honest. |
+| Accessibility | Skip link, `aria-label` on every `<nav>`, alt text on every image, visible focus. |
 | Images | Ship `.webp` plus a `.jpg`/`.png` fallback of the same name, and set `loading="lazy" decoding="async"` below the fold. |
 
 ## Adding to the site
@@ -82,8 +80,7 @@ current page is gold rather than blue.
    `components/footer.html`. Both are shared, so this is the only place to edit.
 4. Wire the `page-navigation` prev/next links on the neighbouring pages so the chain
    stays intact.
-5. Copy the cookie banner markup from an existing page.
-6. Check it at 1440px, 768px and 390px before pushing.
+5. Check it at 1440px, 768px and 390px before pushing.
 
 ### A section on an existing page
 
@@ -169,9 +166,7 @@ project name.
 ### The start page formula band
 
 Below the hero, `.formula-network` is a second canvas animation
-(`assets/js/formula-network.js`). It replaced the old "Was wir tun" section: the focus
-list it carried lives in full on `pages/strategy.html`, and the risk warning it ended with is
-in the site-wide footer, so nothing moved out of reach.
+(`assets/js/formula-network.js`). It replaced the old "Was wir tun" section.
 
 Formulas are generated from templates in `LINE_TEMPLATES`, not drawn from a fixed list —
 add a template and it joins the rotation. Behind them runs the same mesh as the hero,

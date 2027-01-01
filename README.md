@@ -3,8 +3,8 @@
 
 # bqe-frontend
 
-Website and research pages of **Black Quant Empire** — quantitative trading on Gold and
-NASDAQ futures.
+Personal project site of Rene Schwarz: write-ups and interactive tools around market data and
+machine learning. “Black Quant Empire” is the project's name, not a company.
 
 **Live:** https://bqe-frontend.pages.dev
 
@@ -12,9 +12,9 @@ NASDAQ futures.
 
 ---
 
-A static site plus one Cloudflare Worker (API, scheduled data jobs, D1 database). The company
-itself is described on the site (`index.html`, `pages/about.html`, `pages/strategy.html`); this
-repository's documentation is about the code.
+A static site plus one Cloudflare Worker (API, scheduled data jobs, D1 database). It began as a
+university project about a fictional trading firm; that version is kept on the branch
+`archive/university-project`.
 
 ## Quick start
 

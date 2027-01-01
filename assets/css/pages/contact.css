@@ -2,13 +2,8 @@
    Contact Page Specific Styles
    =================================================================== */
 
-/* Contact Hero with Background Image */
+/* Contact Hero */
 .contact-hero {
-  background-image: url('/assets/images/apply.jpg');
-  background-size: cover;
-  background-position: center top;
-  background-attachment: fixed;
-  background-repeat: no-repeat;
   position: relative;
   min-height: 350px;
   display: flex;
@@ -16,28 +11,10 @@
   justify-content: center;
 }
 
-/* Semi-transparent Overlay - Shows background image */
-.contact-hero::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(var(--rgb-black), 0.2);
-  z-index: 1;
-}
-
-.contact-hero .container {
-  position: relative;
-  z-index: 2;
-}
-
 /* Responsive sizing */
 @media (max-width: 768px) {
   .contact-hero {
     min-height: 350px;
-    background-attachment: scroll;
   }
 }
 
@@ -52,12 +29,6 @@
   margin-left: calc(-50vw + 50%);
   margin-right: calc(-50vw + 50%);
   padding: var(--space-8) var(--space-6);
-  background-image:
-    linear-gradient(rgba(var(--rgb-black), 0.7), rgba(var(--rgb-black), 0.7)),
-    url('/assets/images/apply.jpg');
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
   position: relative;
 }
 
@@ -125,25 +96,10 @@ form button[type="reset"] {
   margin-bottom: var(--space-4);
 }
 
-/* Contact Section */
-article section[aria-labelledby="info-heading"] {
-  padding: var(--space-8) 0;
-}
-
-article address {
-  color: var(--color-gray-300);
-  font-style: normal;
-}
-
 /* Responsive */
 @media (max-width: 768px) {
   .contact-hero {
     min-height: 250px;
-  }
-
-  /* Change background-attachment to scroll on mobile for better performance */
-  .contact-form-section {
-    background-attachment: scroll;
   }
 
   fieldset {
@@ -160,7 +116,6 @@ article address {
 @media (max-width: 480px) {
   .contact-hero {
     min-height: 180px;
-    background-position: center top;
   }
 
   .contact-form-section {

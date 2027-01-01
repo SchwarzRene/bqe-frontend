@@ -29,7 +29,7 @@ const UI = {
     tCapitals: "Hauptstädte ein-/ausblenden",
     tLang: "Switch to English",
     tCollapse: "Ein-/Ausklappen",
-    attribution: 'Grenzen: <a href="https://github.com/aourednik/historical-basemaps" target="_blank">historical-basemaps</a> (grobe, umstrittene Näherungen!) · Texte: kuratiert + Wikipedia',
+    attribution: 'Grenzen: <a href="https://github.com/aourednik/historical-basemaps" target="_blank">historical-basemaps</a> by A. Ourednik, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> (grobe, umstrittene Näherungen!) · Texte: kuratiert + Wikipedia',
     bc: "v.Chr."
   },
   en: {
@@ -56,7 +56,7 @@ const UI = {
     tCapitals: "Toggle capital cities",
     tLang: "Zu Deutsch wechseln",
     tCollapse: "Collapse/expand",
-    attribution: 'Borders: <a href="https://github.com/aourednik/historical-basemaps" target="_blank">historical-basemaps</a> (rough, disputed approximations!) · Texts: curated + Wikipedia',
+    attribution: 'Borders: <a href="https://github.com/aourednik/historical-basemaps" target="_blank">historical-basemaps</a> by A. Ourednik, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> (rough, disputed approximations!) · Texts: curated + Wikipedia',
     bc: "BC"
   }
 };

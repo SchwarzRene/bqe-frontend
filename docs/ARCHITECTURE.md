@@ -65,8 +65,7 @@ The repository root **is** the site root, but only the folders `build.sh` lists 
 ├── graph390b.png           Research-graph image, published at the root; nothing in the repo links to it
 ├── build.sh                Assembles _site/ — what Cloudflare publishes (an allowlist)
 │
-├── pages/                  Every other top-level page (about, strategy, careers, contact,
-│                           accessibility, disclaimer, impressum, privacy, license, credits, admin)
+├── pages/                  Every other top-level page (contact, legal, privacy, admin)
 ├── components/             HTML fragments injected at runtime: header.html, footer.html
 ├── assets/
 │   ├── css/shared.css      Design tokens + every shared component
@@ -74,7 +73,6 @@ The repository root **is** the site root, but only the folders `build.sh` lists 
 │   ├── js/                 Site scripts: components, navigation, session, form, admin,
 │   │                       and the canvas animations (hero-network, formula-network, research-hero)
 │   ├── images/             Page imagery, .webp plus a .jpg/.png fallback
-│   ├── captions/en.vtt     Captions for assets/video.mp4 (the video itself is currently unused)
 │   └── vendor/             Vendored third-party libraries (own README)
 │
 ├── research/               One folder per project, plus the index over them
@@ -123,7 +121,6 @@ A few files are long and deliberately not split:
 | `research/backtest-lab/{app,charts,optimizer}.js`, `style.css`, `schema.json` | Copied unmodified from the engine repo and overwritten by its `wasm/build.sh`; edits here would be lost. |
 | `research/bqe-decomp/index.html`, `marketjepa/index.html`, `chain-checker/index.html`, `markettape.html` | Write-ups are self-contained documents with their own `<style>` block ([style guide](../research/RESEARCH_PAPER_STYLE_GUIDE.md)). |
 | `assets/css/shared.css` | One cached stylesheet for every page, organised in numbered sections; there is no CSS build step to stitch parts together. |
-| `pages/license.html`, `pages/privacy.html` | Legal text. |
 | `research/historymap/data/*.geojson`, `research/stack/data/*.json` | Data, not code. |
 
 Scripts that *are* split follow the same pattern: classic scripts, one global scope, load order
