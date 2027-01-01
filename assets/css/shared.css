@@ -1266,8 +1266,8 @@ select:focus {
   outline-offset: var(--focus-offset);
 }
 
-input:invalid,
-textarea:invalid {
+input:user-invalid,
+textarea:user-invalid {
   border-color: var(--color-error);
 }
 
@@ -1302,6 +1302,11 @@ textarea {
   font-size: var(--text-sm);
   color: var(--color-error);
   margin-top: var(--space-1);
+}
+
+.field-error[hidden],
+.error-summary[hidden] {
+  display: none;
 }
 
 /* Error Summary */
