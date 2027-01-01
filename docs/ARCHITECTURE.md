@@ -15,7 +15,6 @@ GitHub Actions jobs).
 ```
 visitor ─▶ Cloudflare ─┬─ static file ─────────────▶ _site/ (CDN)
                        ├─ /api/quotes/:symbol ──────▶ Worker ─▶ Yahoo (cached 60 s)
-                       ├─ /api/contact ─────────────▶ Worker ─▶ D1
                        ├─ /api/auth/*, /api/state/* ─▶ Worker ─▶ D1 (accounts, saved work)
                        ├─ /api/market/* ────────────▶ Worker ─▶ Yahoo (Trading Journal)
                        ├─ /api/diary/* ─────────────▶ Worker ─▶ D1 (Meal Diary), Gemini for the meal ideas
@@ -65,12 +64,12 @@ The repository root **is** the site root, but only the folders `build.sh` lists 
 ├── graph390b.png           Research-graph image, published at the root; nothing in the repo links to it
 ├── build.sh                Assembles _site/ — what Cloudflare publishes (an allowlist)
 │
-├── pages/                  Every other top-level page (contact, legal, privacy, admin)
+├── pages/                  Every other top-level page (legal, privacy, admin)
 ├── components/             HTML fragments injected at runtime: header.html, footer.html
 ├── assets/
 │   ├── css/shared.css      Design tokens + every shared component
 │   ├── css/pages/*.css     One stylesheet per page, loaded after shared.css
-│   ├── js/                 Site scripts: components, navigation, session, form, admin,
+│   ├── js/                 Site scripts: components, navigation, session, admin,
 │   │                       and the canvas animations (hero-network, formula-network, research-hero)
 │   ├── images/             Page imagery, .webp plus a .jpg/.png fallback
 │   └── vendor/             Vendored third-party libraries (own README)

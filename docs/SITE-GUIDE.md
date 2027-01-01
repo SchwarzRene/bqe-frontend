@@ -8,8 +8,8 @@ Every page under `pages/` follows the same skeleton. The header and footer are *
 HTML — `components.js` fetches them and replaces the placeholder divs, so a navigation
 change is made once in `components/header.html` and applies everywhere.
 
-The header carries three links — Home, Projects, Contact. The legal notice and privacy
-policy are in the footer. Below 768px those three links become the
+The header carries two links — Home and Projects. The legal notice and privacy
+policy are in the footer. Below 768px those links become the
 burger menu, and `initNavWave()` in `navigation.js` threads a slim signal trace down
 its left gutter: the path is built from the links' **measured** positions, never from
 guessed coordinates, so it keeps fitting whatever the menu holds, and the node on the

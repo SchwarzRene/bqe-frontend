@@ -8,7 +8,6 @@ All server-side code is in `worker/`; its data lives in a Cloudflare D1 database
 |---|---|---|
 | `GET /api/health` | `worker/index.ts` | Liveness; the Stack page probes it to find the API. |
 | `GET /api/quotes/:symbol` | `worker/yahoo.ts` | Daily + hourly bars from Yahoo, cached 60 s at the edge. |
-| `POST /api/contact` | `worker/contact.ts` | Stores a contact form submission in D1 (validated, rate-limited, honeypot). |
 | `GET /research/stack/data/*.json` | `worker/stack.ts` | Prices from D1; the committed file until D1 has them. |
 | `GET /api/commodities/prices` | `worker/prices/index.ts` | Snapshot of the 15 commodity instruments (one D1 read, no upstream fetch); `?symbol=`, `?history=1` and a `from`/`to`/`days`/`years` range add daily closes from the archive. |
 | `GET /api/news` | `worker/news/index.ts` | Market News: the latest briefing, 24 h of headlines, this week's calendar. |
@@ -19,7 +18,7 @@ All server-side code is in `worker/`; its data lives in a Cloudflare D1 database
 | `POST /api/auth/{signup,login,logout,password}`, `GET /api/auth/{me,config}` | `worker/auth.ts` | Sign-up and sign-in with an HttpOnly session cookie. |
 | `GET /api/auth/export`, `POST /api/auth/delete` | `worker/auth.ts` | A user downloads everything stored for their account, or deletes it. |
 | `GET /api/admin/users`, `PATCH/DELETE /api/admin/users/:id`, `POST /api/admin/users/:id/password` | `worker/admin.ts` | The admin terminal: list accounts, grant/revoke AI access, suspend, change role, reset a password, delete. Signed-in admins only. |
-| `GET /api/admin/messages`, `POST /api/admin/messages/:id/answered`, `GET /api/admin/audit` | `worker/admin.ts` | The admin terminal: contact-form inbox and the log of admin actions. |
+| `GET /api/admin/messages`, `POST /api/admin/messages/:id/answered`, `GET /api/admin/audit` | `worker/admin.ts` | The admin terminal: inbox of old contact-form messages and the log of admin actions. |
 | `GET/DELETE /api/chats[/:id]` | `worker/news/conversations.ts` | A signed-in user's saved Market News chats. |
 | `GET /api/diary/day/:day`, `GET /api/diary/days?month=` or `?from=&to=`, `GET /api/diary/history?before=` | `worker/diary/index.ts` | Meal Diary: a day's meals, saved ideas and notes; meals per day of a month or range (calendar, date strip); a page of past days with their meals, newest first (the feed). Signed in. |
 | `POST/PATCH/DELETE /api/diary/meals[/:id]`, `GET/PUT/DELETE /api/diary/meals/:id/photo`, `GET/PUT /api/diary/settings` | `worker/diary/index.ts`, `photos.ts` | Meal Diary: add, change and delete an entry, its photo (JPEG/PNG/WebP, ≤ 700 kB, 25 MB per account), and the notes the AI keeps to. |
@@ -66,7 +65,7 @@ per user for AI access, plus suspend (which also signs them out), make
 admin / demote, reset password (shows a temporary one to pass on) and
 delete. The same actions work as commands at its prompt — `grant alice
 bob`, `revoke alice`, `grant-all`, `suspend`, `promote`, `reset`, `list
-noai`, `whois` — as do the contact-form inbox (`messages`, `read 12`,
+noai`, `whois` — as do the inbox of old contact-form messages (`messages`, `read 12`,
 `answered 12`) and the log of admin actions (`audit`); `help` lists them.
 Every admin change is recorded in `admin_audit` (kept a year). An admin
 cannot suspend, demote or delete their own account.
